@@ -18,7 +18,21 @@ body{
   font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 button{font:inherit}
-.shell{width:min(760px,100% - 32px);margin:0 auto;padding:28px 0 52px}\n.snowfall{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:5;opacity:.5}\n.flake{position:absolute;top:-12px;width:4px;height:4px;border-radius:50%;background:#e8f4ff;animation:fall linear infinite}\n@keyframes fall{to{transform:translate3d(35px,110vh,0)}}\n.hero-art{isolation:isolate}\n.hero-art:after{box-shadow:0 0 70px rgba(131,225,189,.09)}\n.hero-copy{position:relative}\n.hero-copy:after{content:"✦";position:absolute;right:28px;top:24px;color:var(--gold);font-size:22px;opacity:.75}\n.choice:disabled{opacity:.55;cursor:default}\n.choice:disabled:hover{transform:none}\n.sound-toggle{display:inline-flex;align-items:center;gap:7px;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer}\n.sound-toggle[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}\n.end-card{border:1px dashed rgba(255,210,122,.55);border-radius:17px;padding:17px;background:linear-gradient(135deg,rgba(255,210,122,.08),rgba(131,225,189,.06));margin-top:18px}\n.end-card .stamp{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:800}\n.end-card p{color:#e5edf6;margin-top:8px}
+.shell{width:min(760px,100% - 32px);margin:0 auto;padding:28px 0 52px}
+.snowfall{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:5;opacity:.5}
+.flake{position:absolute;top:-12px;width:4px;height:4px;border-radius:50%;background:#e8f4ff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(35px,110vh,0)}}
+.hero-art{isolation:isolate}
+.hero-art:after{box-shadow:0 0 70px rgba(131,225,189,.09)}
+.hero-copy{position:relative}
+.hero-copy:after{content:"✦";position:absolute;right:28px;top:24px;color:var(--gold);font-size:22px;opacity:.75}
+.choice:disabled{opacity:.55;cursor:default}
+.choice:disabled:hover{transform:none}
+.sound-toggle{display:inline-flex;align-items:center;gap:7px;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer}
+.sound-toggle[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+.end-card{border:1px dashed rgba(255,210,122,.55);border-radius:17px;padding:17px;background:linear-gradient(135deg,rgba(255,210,122,.08),rgba(131,225,189,.06));margin-top:18px}
+.end-card .stamp{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.end-card p{color:#e5edf6;margin-top:8px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
 .eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:800}
 .pill{border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--muted);font-size:12px}
@@ -134,7 +148,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;z-i
 <main class="shell">
   <header class="top">
     <div class="eyebrow">Зимняя интерактивная история</div>
-    <div class="pill">Зимний выпуск · офлайн</div>
+    <div class="top-actions"><button class="sound-btn" id="soundBtn" aria-pressed="false">♫ Звук: выкл.</button><div class="pill">Зимний выпуск · офлайн</div></div>
   </header>
 
   <section class="hero" id="intro">
@@ -284,7 +298,8 @@ const episodes = [
 }
 ];
 
-let state={index:0,rep:50,nerve:70,time:60,history:[],ended:false,last:null};\nlet soundOn=false;\nfunction tone(freq=660,duration=.08){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;const ctx=new C();const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=freq;g.gain.setValueAtTime(.045,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+duration);o.onended=()=>ctx.close()}catch(e){}}\nfunction makeSnow(){const root=$("snowfall");for(let i=0;i<32;i++){const f=document.createElement("i");f.className="flake";f.style.left=(Math.random()*100)+"%";f.style.opacity=(.25+Math.random()*.65).toFixed(2);f.style.animationDuration=(8+Math.random()*14)+"s";f.style.animationDelay=(-Math.random()*18)+"s";f.style.transform=`scale(${.5+Math.random()*1.4})`;root.append(f)}}
+let state={index:0,rep:50,nerve:70,time:60,history:[],ended:false,last:null};
+function tone(freq=660,duration=.08){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;const ctx=new C();const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=freq;g.gain.setValueAtTime(.045,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+duration);o.onended=()=>ctx.close()}catch(e){}}
 const $=id=>document.getElementById(id);
 function clamp(n){return Math.max(0,Math.min(100,n))}
 function show(el){el.classList.remove("hidden")}
@@ -346,7 +361,7 @@ function finish(){
  }
  $("endingMark").textContent=result.mark;$("endingTitle").textContent=result.title;$("endingText").textContent=result.text;
  $("shareHeadline").textContent=result.title;$("shareDescription").textContent="Репутация "+rep+"/100 · Нервные клетки "+nerve+"/100 · Запас времени "+time+"/100";
- beep(880,.16);setTimeout(()=>beep(1100,.18),130);\n $("cardTitle").textContent=result.title;$("cardCopy").textContent=`Репутация ${rep}/100 · Нервные клетки ${nerve}/100 · Запас времени ${time}/100. Я прошёл(ла) шесть декабрьских испытаний и официально заслужил(а) каникулы.`;tone(780,.18);setTimeout(()=>tone(980,.2),130);
+ beep(880,.16);setTimeout(()=>beep(1100,.18),130);
  $("finalRep").textContent=rep;$("finalNerve").textContent=nerve;$("finalTime").textContent=time;
  state.endingTitle=result.title;state.endingText=result.text;
 }
@@ -407,7 +422,7 @@ $("nextBtn").addEventListener("click",next);
 $("restartBtn").addEventListener("click",start);
 $("shareBtn").addEventListener("click",share);
 $("downloadBtn").addEventListener("click",downloadCard);
-$("soundBtn").addEventListener("click",toggleSound);\n$("soundBtn").addEventListener("click",()=>{soundOn=!soundOn;$("soundBtn").setAttribute("aria-pressed",String(soundOn));$("soundBtn").querySelector("span").textContent=soundOn?"Звук включён":"Звук выключен";tone(660,.1)});\nmakeSnow();
+$("soundBtn").addEventListener("click",toggleSound);
 </script>
 </body>
 </html>
