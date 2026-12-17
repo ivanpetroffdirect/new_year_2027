@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Операция: Дожить до Нового года</title>
+<style>
+:root{
+  --bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--text:#f4f7fb;
+  --muted:#a9b7ca;--line:#2b3b54;--accent:#83e1bd;--gold:#ffd27a;
+  --danger:#ff8f91;--shadow:0 18px 55px rgba(0,0,0,.28)
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;color:var(--text);
+  background:radial-gradient(ellipse at 50% -20%,#263c59 0%,transparent 55%),var(--bg);
+  font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+button{font:inherit}
+.shell{width:min(760px,100% - 32px);margin:0 auto;padding:28px 0 52px}\n.snowfall{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:5;opacity:.5}\n.flake{position:absolute;top:-12px;width:4px;height:4px;border-radius:50%;background:#e8f4ff;animation:fall linear infinite}\n@keyframes fall{to{transform:translate3d(35px,110vh,0)}}\n.hero-art{isolation:isolate}\n.hero-art:after{box-shadow:0 0 70px rgba(131,225,189,.09)}\n.hero-copy{position:relative}\n.hero-copy:after{content:"✦";position:absolute;right:28px;top:24px;color:var(--gold);font-size:22px;opacity:.75}\n.choice:disabled{opacity:.55;cursor:default}\n.choice:disabled:hover{transform:none}\n.sound-toggle{display:inline-flex;align-items:center;gap:7px;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer}\n.sound-toggle[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}\n.end-card{border:1px dashed rgba(255,210,122,.55);border-radius:17px;padding:17px;background:linear-gradient(135deg,rgba(255,210,122,.08),rgba(131,225,189,.06));margin-top:18px}\n.end-card .stamp{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:800}\n.end-card p{color:#e5edf6;margin-top:8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:800}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--muted);font-size:12px}
+.hero,.game,.ending{border:1px solid var(--line);border-radius:24px;background:linear-gradient(155deg,rgba(26,41,64,.97),rgba(17,28,44,.98));box-shadow:var(--shadow);overflow:hidden}
+.hero-art{
+  min-height:220px;display:grid;place-items:center;position:relative;overflow:hidden;
+  background:linear-gradient(130deg,#19334a,#1a293e 60%,#29354a)
+}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.09)}
+.hero-art:before{width:360px;height:360px}
+.hero-art:after{width:260px;height:260px}
+.snow{position:absolute;inset:0;opacity:.7;background-image:
+ radial-gradient(2px 2px at 12% 25%,#fff 98%,transparent),
+ radial-gradient(2px 2px at 73% 18%,#fff 98%,transparent),
+ radial-gradient(1.5px 1.5px at 85% 72%,#fff 98%,transparent),
+ radial-gradient(2px 2px at 28% 80%,#fff 98%,transparent),
+ radial-gradient(1.5px 1.5px at 48% 42%,#fff 98%,transparent),
+ radial-gradient(2px 2px at 62% 88%,#fff 98%,transparent)}
+.window{position:relative;z-index:1;width:150px;height:125px;border:7px solid #dce8f1;border-radius:12px;background:linear-gradient(#263f5a 0 55%,#dce8f1 56%);box-shadow:0 0 45px rgba(131,225,189,.18)}
+.window:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:5px;background:#dce8f1}
+.window:after{content:"";position:absolute;left:0;right:0;top:52%;height:5px;background:#dce8f1}
+.moon{position:absolute;right:20px;top:14px;width:23px;height:23px;border-radius:50%;background:#ffe5a7;box-shadow:0 0 22px #ffe5a7}
+.desk{position:absolute;bottom:-4px;width:280px;height:16px;background:#101b2b;border-radius:50%}
+.lamp{position:absolute;bottom:13px;left:calc(50% + 95px);width:5px;height:70px;background:#d2a96c;transform:rotate(12deg);transform-origin:bottom}
+.lamp:before{content:"";position:absolute;top:-7px;left:-18px;width:40px;height:20px;border-radius:50% 50% 4px 4px;background:#ffd27a;box-shadow:0 0 30px rgba(255,210,122,.35)}
+.hero-copy{padding:28px}
+h1{font-size:clamp(34px,7vw,54px);line-height:1.02;letter-spacing:-.045em;margin:10px 0 14px}
+h2{font-size:25px;line-height:1.15;letter-spacing:-.025em;margin:0}
+p{margin:0;color:var(--muted)}
+.lead{font-size:17px;max-width:570px}
+.btn{
+  border:0;border-radius:13px;padding:13px 18px;font-weight:800;cursor:pointer;
+  transition:transform .15s,filter .15s;background:var(--accent);color:#10251f
+}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn:focus-visible,.choice:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.game{padding:24px}
+.status{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 22px}
+.stat{background:rgba(8,16,29,.42);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.stat strong{color:var(--text);font-size:14px}
+.track{height:7px;border-radius:9px;background:#28384e;overflow:hidden}
+.fill{height:100%;width:70%;border-radius:9px;background:var(--accent);transition:width .35s}
+.fill.energy{background:#ffd27a}.fill.time{background:#91b8ff}
+.scene-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 12px}
+.scene-meta span{font-size:12px;color:var(--muted)}
+.scene-title{font-size:clamp(26px,5vw,34px);margin:0 0 12px}
+.message{margin:18px 0;padding:17px 18px;border-left:3px solid var(--gold);border-radius:0 13px 13px 0;background:rgba(255,210,122,.075);color:#f5e8ce}
+.message b{display:block;color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
+.question{font-weight:750;margin:20px 0 12px}
+.choices{display:grid;gap:10px}
+.choice{
+  display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;padding:15px;
+  color:var(--text);background:rgba(8,16,29,.35);border:1px solid var(--line);
+  border-radius:14px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s
+}
+.choice:hover{border-color:#6b9b93;background:rgba(131,225,189,.07);transform:translateY(-1px)}
+.choice .letter{flex:0 0 27px;height:27px;border-radius:8px;display:grid;place-items:center;background:var(--panel2);color:var(--accent);font-weight:800;font-size:13px}
+.choice span:last-child{line-height:1.4}
+.feedback{margin-top:18px;padding:17px;border-radius:14px;background:rgba(131,225,189,.08);border:1px solid rgba(131,225,189,.28)}
+.feedback h3{margin:0 0 6px;font-size:16px;color:var(--accent)}
+.feedback p{color:#d4e0eb}
+.feedback .delta{font-size:12px;color:var(--muted);margin-top:9px}
+.next-row{display:flex;justify-content:flex-end;margin-top:16px}
+.progress-line{height:3px;background:#28384e;margin:0 0 20px;border-radius:4px;overflow:hidden}
+.progress-line div{height:100%;background:var(--accent);transition:width .3s}
+.ending{padding:30px}
+.ending-mark{font-size:52px;margin-bottom:12px}
+.ending h2{font-size:34px;margin-bottom:12px}
+.final-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:22px 0}
+.final-stats div{padding:13px;border:1px solid var(--line);border-radius:13px;background:rgba(8,16,29,.35)}
+.final-stats small{display:block;color:var(--muted);font-size:11px}
+.final-stats strong{font-size:22px}
+.footer{text-align:center;color:#71829a;font-size:12px;margin-top:18px}
+.hidden{display:none!important}
+@media(max-width:520px){
+ .shell{width:min(100% - 20px,760px);padding-top:15px}
+ .hero-copy,.game{padding:21px}
+ .status{gap:6px}.stat{padding:9px}.stat-head{font-size:10px;display:block}.stat-head strong{display:block;margin-top:2px}
+ .hero-art{min-height:185px}
+ .final-stats{gap:6px}.final-stats div{padding:10px}.final-stats strong{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Extra festive polish */
+body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;z-index:-1;
+ background-image:radial-gradient(circle at 15% 15%,#fff 1px,transparent 1.5px),
+ radial-gradient(circle at 78% 32%,#fff 1px,transparent 1.5px),
+ radial-gradient(circle at 42% 76%,#fff 1px,transparent 1.5px);
+ background-size:190px 190px,240px 240px,310px 310px}
+.hero,.game,.ending{animation:appear .55s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.hero-art{background:linear-gradient(130deg,#142c40,#1a293e 60%,#35445a)}
+.hero-art:after{box-shadow:0 0 0 22px rgba(255,255,255,.025),0 0 0 48px rgba(255,255,255,.018)}
+.window{box-shadow:0 0 55px rgba(131,225,189,.25),inset 0 0 20px rgba(255,255,255,.15)}
+.snow{animation:snowdrift 13s linear infinite}
+@keyframes snowdrift{from{transform:translateY(-8px)}to{transform:translateY(18px)}}
+.top-actions{display:flex;align-items:center;gap:8px}
+.sound-btn{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer}
+.sound-btn:hover{color:var(--text);border-color:var(--accent)}
+.choice:disabled{opacity:.55;cursor:default;transform:none}
+.choice:disabled:hover{border-color:var(--line);background:rgba(8,16,29,.35)}
+.ending{position:relative}
+.ending:before{content:"✦  ✧  ✦";position:absolute;right:22px;top:18px;color:rgba(255,210,122,.35);font-size:23px;letter-spacing:8px}
+.share-card{margin-top:16px;border:1px dashed rgba(131,225,189,.4);border-radius:14px;padding:14px;background:rgba(131,225,189,.05)}
+.share-card strong{color:var(--accent)}
+@media(max-width:520px){.top-actions{gap:5px}.sound-btn{font-size:11px;padding:6px 8px}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <div class="eyebrow">Зимняя интерактивная история</div>
+    <div class="pill">Зимний выпуск · офлайн</div>
+  </header>
+
+  <section class="hero" id="intro">
+    <div class="hero-art" aria-hidden="true">
+      <div class="snow"></div><div class="window"><div class="moon"></div></div>
+      <div class="lamp"></div><div class="desk"></div>
+    </div>
+    <div class="hero-copy">
+      <div class="eyebrow">29 декабря · 16:47</div>
+      <h1>Операция:<br>дожить до<br>Нового года</h1>
+      <p class="lead">До праздника осталось совсем немного. Но у судьбы, коллег и входящих сообщений другие планы. Принимай решения, береги нервные клетки и постарайся добраться до каникул.</p>
+      <div class="hero-actions">
+        <button class="btn" id="startBtn">Начать операцию →</button>
+        <span class="pill">5–7 минут · 6 решений</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="game hidden" id="game" aria-live="polite">
+    <div class="scene-meta"><span id="dateLabel">29 декабря · 16:47</span><span id="episodeLabel">Эпизод 1 из 6</span></div>
+    <div class="progress-line"><div id="progress" style="width:0%"></div></div>
+    <div class="status">
+      <div class="stat"><div class="stat-head"><span>Репутация</span><strong id="repText">50/100</strong></div><div class="track"><div class="fill" id="repBar"></div></div></div>
+      <div class="stat"><div class="stat-head"><span>Нервные клетки</span><strong id="nerveText">70/100</strong></div><div class="track"><div class="fill energy" id="nerveBar"></div></div></div>
+      <div class="stat"><div class="stat-head"><span>Запас времени</span><strong id="timeText">60/100</strong></div><div class="track"><div class="fill time" id="timeBar"></div></div></div>
+    </div>
+    <div class="eyebrow" id="chapter">Рабочий день продолжается</div>
+    <h2 class="scene-title" id="sceneTitle"></h2>
+    <p id="sceneText"></p>
+    <div class="message"><b id="speaker">Входящее сообщение</b><span id="quote"></span></div>
+    <div class="question" id="question"></div>
+    <div class="choices" id="choices"></div>
+    <div class="feedback hidden" id="feedback">
+      <h3 id="feedbackTitle">Решение принято</h3>
+      <p id="feedbackText"></p>
+      <div class="delta" id="delta"></div>
+      <div class="next-row"><button class="btn" id="nextBtn">Дальше →</button></div>
+    </div>
+  </section>
+
+  <section class="ending hidden" id="ending" aria-live="polite">
+    <div class="ending-mark" id="endingMark">🎄</div>
+    <div class="eyebrow">Операция завершена</div>
+    <h2 id="endingTitle"></h2>
+    <p id="endingText"></p>
+    <div class="final-stats">
+      <div><small>Репутация</small><strong id="finalRep">—</strong></div>
+      <div><small>Нервные клетки</small><strong id="finalNerve">—</strong></div>
+      <div><small>Запас времени</small><strong id="finalTime">—</strong></div>
+    </div>
+    <div class="share-card"><strong id="shareHeadline">Твой новогодний итог</strong><p id="shareDescription">Карточка результата готова — отправь её друзьям или коллегам.</p></div>
+    <div class="hero-actions">
+      <button class="btn" id="restartBtn">Пройти ещё раз ↻</button>
+      <button class="btn secondary" id="shareBtn">Поделиться результатом</button>
+      <button class="btn secondary" id="downloadBtn">Скачать карточку PNG</button>
+    </div>
+    <p class="footer" id="shareHint"></p>
+  </section>
+  <div class="footer">Все совпадения случайны. Особенно срочные задачи 29 декабря.</div>
+</main>
+
+<script>
+const episodes = [
+{
+ date:"29 декабря · 16:47", chapter:"Эпизод 1 · Внезапная инициатива",
+ title:"Клиент проснулся",
+ text:"Ты почти закрыл ноутбук, когда приходит сообщение. Кажется, кто-то только что вспомнил, что до конца года осталось два рабочих дня.",
+ speaker:"Клиент, 16:47",
+ quote:"«Слушайте, а давайте ещё до конца года попробуем новый рекламный канал? Бюджет небольшой, но результат нужен вчера».",
+ question:"Что будешь делать?",
+ choices:[
+  {label:"Согласую тест, но сначала посчитаю экономику.",effect:[10,8,-5],result:"Ты уточнил цель, бюджет и критерии успеха. Клиенту понравился деловой подход. Правда, теперь нужно быстро подготовить расчёт."},
+  {label:"Скажу, что вернёмся к этому после праздников.",effect:[4,12,8],result:"Ты сохранил остатки декабрьского спокойствия. Клиент немного расстроился, но согласился обсудить идею в январе."},
+  {label:"Запущу. Что может пойти не так?",effect:[-5,-12,-15],result:"Запуск состоялся за рекордные 11 минут. Вместе с ним стартовали вопросы: где стратегия, кто согласовал креативы и почему бюджет уже закончился?"},
+  {label:"Попрошу нейросеть разобраться и уйду за мандаринами.",effect:[2,15,3],result:"Нейросеть подготовила бодрый план на 48 страниц. В нём есть три канала, которых не существует, зато мандарины отличные."}
+ ]
+},
+{
+ date:"29 декабря · 17:03",chapter:"Эпизод 2 · Неожиданный инфлюенсер",
+ title:"800 тысяч подписчиков",
+ text:"Ты открыл список площадок, но клиент уже нашёл идеальный вариант. По крайней мере, ему так кажется.",
+ speaker:"Клиент, 17:03",
+ quote:"«Вот блогер. 800 тысяч подписчиков. Берёт 45 тысяч за пост. Говорит, что у него очень лояльная аудитория. Давайте забронируем, пока место не заняли!»",
+ question:"Твои действия?",
+ choices:[
+  {label:"Проверю статистику, аудиторию и предыдущие рекламные интеграции.",effect:[10,3,-8],result:"Ты запросил охваты, географию и примеры интеграций. Выяснилось, что аудитория активная, но половина подписчиков живёт в другой стране. Проверка спасла бюджет."},
+  {label:"45 тысяч — почти весь бюджет. Предложу не торопиться.",effect:[6,8,7],result:"Ты предложил сначала сравнить несколько вариантов. Клиент вздохнул, но согласился. Бюджет пока в безопасности."},
+  {label:"Поддержу инициативу. 800 тысяч — звучит солидно!",effect:[-12,-15,-12],result:"Пост вышел. Охват оказался внушительным, целевых переходов — три. Один из них сделал ты, проверяя ссылку."},
+  {label:"Попрошу скриншот охватов за последние 24 часа.",effect:[7,2,-3],result:"Скриншот прислали. Потом ещё четыре. Потом выяснилось, что это статистика другого канала. Зато ты раскрыл маленький детектив."}
+ ]
+},
+{
+ date:"30 декабря · 10:15",chapter:"Эпизод 3 · Таблица судьбы",
+ title:"Отчёт не сходится",
+ text:"Утро начинается с таблицы, в которой три вкладки показывают три разных результата. В чате уже появился вопрос с тремя восклицательными знаками.",
+ speaker:"Коллега, 10:15",
+ quote:"«У меня в отчёте 143 заявки, в CRM — 118, а в презентации вчера было 156. Какую цифру оставляем?»",
+ question:"Как поступишь?",
+ choices:[
+  {label:"Разберусь в источниках и зафиксирую единую методику.",effect:[12,-5,-12],result:"Ты нашёл дубли, разные окна атрибуции и заявки без меток. Цифры стали меньше, зато теперь им можно доверять."},
+  {label:"Поставлю цифру из CRM — она ближе к реальности.",effect:[3,2,2],result:"Быстрое решение помогло закрыть отчёт, но расхождения остались. В январе к ним, возможно, придётся вернуться."},
+  {label:"Возьму среднее арифметическое. Красиво же.",effect:[-15,4,10],result:"Получилось 139. Клиент спросил, откуда цифра. Ты ответил: «Из математики». Пауза затянулась."},
+  {label:"Соберу всех на короткий созвон и сверим определения.",effect:[8,-8,-15],result:"Созвон занял 27 минут, из которых 19 ушли на выяснение, что каждый понимает под заявкой. Зато договорились."}
+ ]
+},
+{
+ date:"30 декабря · 14:40",chapter:"Эпизод 4 · Последняя правка",
+ title:"«Тут буквально на минутку»",
+ text:"Ты уже видишь финишную прямую. Но в документе появляется комментарий. Потом ещё один. И ещё одиннадцать.",
+ speaker:"Руководитель проекта, 14:40",
+ quote:"«Посмотри, пожалуйста, презентацию. Там буквально пара небольших правок. Нужно сегодня до конца дня».",
+ question:"Выбирай стратегию.",
+ choices:[
+  {label:"Попросить выделить критичные правки и согласовать остаток на январь.",effect:[9,10,8],result:"Ты отделил обязательное от косметики. Две правки сделали сейчас, остальные отправили в январь. Мир не рухнул."},
+  {label:"Сделать всё прямо сейчас, чтобы закрыть вопрос.",effect:[8,-18,-20],result:"Ты исправил 14 слайдов, выровнял отступы и заменил три фотографии. В итоге презентация стала прекрасной, а ты — частью офисного интерьера."},
+  {label:"Попросить автора самому внести правки.",effect:[-5,12,12],result:"Автор немного удивился, но справился. Ты внезапно обнаружил, что делегирование существует не только в книгах."},
+  {label:"Сначала уточнить, что именно значит «небольшие».",effect:[10,5,-4],result:"Оказалось, что «пара правок» — это смена структуры, дизайна и смысла. Ты вовремя запросил нормальное ТЗ."}
+ ]
+},
+{
+ date:"31 декабря · 11:20",chapter:"Эпизод 5 · Сбой матрицы",
+ title:"Ничего не работает. Почти.",
+ text:"Утром всё идёт подозрительно хорошо. Настолько хорошо, что ты начинаешь нервничать. И тут перестаёт открываться важный сервис.",
+ speaker:"Рабочий чат, 11:20",
+ quote:"«У кого-нибудь открывается? У меня белый экран. Срочно нужно отправить финальные материалы!»",
+ question:"Твой следующий шаг?",
+ choices:[
+  {label:"Проверю статус сервиса и найду обходной способ.",effect:[10,7,-7],result:"Ты проверил доступность, нашёл локальную копию материалов и отправил всё альтернативным способом. Спокойствие оказалось заразительным."},
+  {label:"Перезагружу компьютер. Потом ещё раз. И ещё.",effect:[0,-10,-12],result:"Компьютер перезагрузился четыре раза. Проблема осталась. Зато теперь ты знаешь заставку загрузки наизусть."},
+  {label:"Напишу всем, что сервис сломался, и подожду.",effect:[-5,-4,5],result:"Команда узнала о проблеме, но решение пришлось искать кому-то другому. Не самый героический, зато честный ход."},
+  {label:"Соберу материалы в один архив и отправлю альтернативной ссылкой.",effect:[7,8,5],result:"Архив ушёл, задача закрыта. Кто-то даже написал спасибо. Кажется, это и есть новогоднее чудо."}
+ ]
+},
+{
+ date:"31 декабря · 16:55",chapter:"Эпизод 6 · Последний босс",
+ title:"Сообщение в 16:55",
+ text:"Пальто уже на тебе. На столе лежат мандарины. До выхода — пять минут. И тут телефон снова вибрирует.",
+ speaker:"Неизвестный номер, 16:55",
+ quote:"«Привет! Извини, что поздно. Есть маленькая просьба — можешь быстро посмотреть один вопрос? Там на пять минут».",
+ question:"Финальное решение. Что скажешь?",
+ choices:[
+  {label:"Поздравлю с наступающим и предложу вернуться к вопросу после праздников.",effect:[8,14,12],result:"Ты вежливо обозначил границу и пожелал хороших праздников. Сообщение получило реакцию 🎄. Ты свободен."},
+  {label:"Ладно, пять минут. Что может случиться?",effect:[2,-20,-22],result:"Пять минут превратились в сорок. Вопрос оказался не маленьким. Но ты всё-таки закрыл его — почти вместе с наступившим Новым годом."},
+  {label:"Попрошу прислать контекст, чтобы оценить задачу в январе.",effect:[10,10,10],result:"Ты не проигнорировал просьбу, но и не открыл рабочий ноутбук. Контекст пришёл. Он подождёт."},
+  {label:"Не отвечу. Телефон тоже уходит на каникулы.",effect:[-2,18,15],result:"Ты выключил уведомления. Мир продолжил вращаться. Оказалось, что иногда это лучший способ помочь всем."}
+ ]
+}
+];
+
+let state={index:0,rep:50,nerve:70,time:60,history:[],ended:false,last:null};\nlet soundOn=false;\nfunction tone(freq=660,duration=.08){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;const ctx=new C();const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=freq;g.gain.setValueAtTime(.045,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+duration);o.onended=()=>ctx.close()}catch(e){}}\nfunction makeSnow(){const root=$("snowfall");for(let i=0;i<32;i++){const f=document.createElement("i");f.className="flake";f.style.left=(Math.random()*100)+"%";f.style.opacity=(.25+Math.random()*.65).toFixed(2);f.style.animationDuration=(8+Math.random()*14)+"s";f.style.animationDelay=(-Math.random()*18)+"s";f.style.transform=`scale(${.5+Math.random()*1.4})`;root.append(f)}}
+const $=id=>document.getElementById(id);
+function clamp(n){return Math.max(0,Math.min(100,n))}
+function show(el){el.classList.remove("hidden")}
+function hide(el){el.classList.add("hidden")}
+function start(){
+ state={index:0,rep:50,nerve:70,time:60,history:[],ended:false,last:null};
+ hide($("intro"));hide($("ending"));show($("game"));renderEpisode();
+}
+function renderStats(){
+ $("repText").textContent=state.rep+"/100";$("nerveText").textContent=state.nerve+"/100";$("timeText").textContent=state.time+"/100";
+ $("repBar").style.width=state.rep+"%";$("nerveBar").style.width=state.nerve+"%";$("timeBar").style.width=state.time+"%";
+}
+function renderEpisode(){
+ const e=episodes[state.index];
+ $("dateLabel").textContent=e.date;$("episodeLabel").textContent=`Эпизод ${state.index+1} из ${episodes.length}`;
+ $("progress").style.width=(state.index/episodes.length*100)+"%";
+ $("chapter").textContent=e.chapter;$("sceneTitle").textContent=e.title;$("sceneText").textContent=e.text;
+ $("speaker").textContent=e.speaker;$("quote").textContent=e.quote;$("question").textContent=e.question;
+ $("choices").innerHTML="";hide($("feedback"));renderStats();
+ e.choices.forEach((c,i)=>{
+   const b=document.createElement("button");b.className="choice";
+   const letter=document.createElement("span");letter.className="letter";letter.textContent=String.fromCharCode(65+i);
+   const label=document.createElement("span");label.textContent=c.label;
+   b.append(letter,label);b.addEventListener("click",()=>choose(i));$("choices").append(b);
+ });
+}
+function choose(i){
+ const e=episodes[state.index],c=e.choices[i];beep(520,.08);
+ state.rep=clamp(state.rep+c.effect[0]);state.nerve=clamp(state.nerve+c.effect[1]);state.time=clamp(state.time+c.effect[2]);
+ state.history.push({episode:state.index,choice:i});
+ state.last=c;[...$("choices").children].forEach(b=>b.disabled=true);
+ $("feedbackTitle").textContent=feedbackTitle(c.effect);
+ $("feedbackText").textContent=c.result;
+ $("delta").textContent=`Репутация ${signed(c.effect[0])} · Нервные клетки ${signed(c.effect[1])} · Время ${signed(c.effect[2])}`;
+ renderStats();show($("feedback"));
+ $("nextBtn").textContent=state.index===episodes.length-1?"Узнать итог →":"Следующий эпизод →";
+}
+function signed(n){return (n>0?"+":"")+n}
+function feedbackTitle(e){if(e[0]>=8&&e[1]>=5)return "Красиво сыграно";if(e[1]<-12)return "Цена вопроса";if(e[2]>8)return "Время — твой ресурс";return "Решение принято"}
+function next(){
+ state.index++;
+ if(state.index>=episodes.length){finish();return}
+ renderEpisode();
+}
+function finish(){
+ hide($("game"));show($("ending"));$("progress").style.width="100%";
+ const {rep,nerve,time}=state;
+ let result;
+ if(nerve>=65&&time>=55){
+  result={mark:"🥂",title:"Ты добрался до каникул!",text:"Ты сохранил самообладание, не потерял себя в дедлайнах и даже оставил немного сил на праздник. Это не просто победа. Это профессионализм с человеческим лицом."};
+ }else if(rep>=70&&nerve<35){
+  result={mark:"🏆",title:"Герой рабочего фронта",text:"Все задачи закрыты, репутация на высоте. Правда, нервные клетки подали заявление на увольнение. В новом году не забудь восстановить команду — то есть себя."};
+ }else if(time>=70&&rep<45){
+  result={mark:"🧘",title:"Мастер исчезновения",text:"Ты виртуозно сохранил время и силы. Некоторые вопросы остались без ответа, зато ты встретишь Новый год в полном сознании и без ноутбука на коленях."};
+ }else if(rep<30){
+  result={mark:"🧯",title:"Пожар потушен. Кажется.",text:"Год закончился не совсем по плану. Где-то остались хвосты, где-то — странные цифры. Но главное: ты пережил этот марафон. Иногда этого достаточно."};
+ }else{
+  result={mark:"🎄",title:"Новогодний компромисс",text:"Не всё прошло идеально, но ты нашёл баланс между задачами, людьми и собственными силами. Пора закрывать ноутбук: дальше по плану мандарины и отдых."};
+ }
+ $("endingMark").textContent=result.mark;$("endingTitle").textContent=result.title;$("endingText").textContent=result.text;
+ $("shareHeadline").textContent=result.title;$("shareDescription").textContent="Репутация "+rep+"/100 · Нервные клетки "+nerve+"/100 · Запас времени "+time+"/100";
+ beep(880,.16);setTimeout(()=>beep(1100,.18),130);\n $("cardTitle").textContent=result.title;$("cardCopy").textContent=`Репутация ${rep}/100 · Нервные клетки ${nerve}/100 · Запас времени ${time}/100. Я прошёл(ла) шесть декабрьских испытаний и официально заслужил(а) каникулы.`;tone(780,.18);setTimeout(()=>tone(980,.2),130);
+ $("finalRep").textContent=rep;$("finalNerve").textContent=nerve;$("finalTime").textContent=time;
+ state.endingTitle=result.title;state.endingText=result.text;
+}
+function resultText(){
+ return `Я прошёл «Операцию: Дожить до Нового года»!\n${state.endingTitle}\nРепутация: ${state.rep}/100 · Нервные клетки: ${state.nerve}/100 · Запас времени: ${state.time}/100\nА ты справишься?`;
+}
+function share(){
+ const text=resultText();
+ if(navigator.share){navigator.share({title:"Операция: Дожить до Нового года",text}).catch(()=>{});}
+ else if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(()=>{$("shareHint").textContent="Результат скопирован. Можно отправлять коллегам!";}).catch(()=>fallbackCopy(text));
+ }else fallbackCopy(text);
+}
+function downloadCard(){
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+ canvas.width=1080;canvas.height=1350;
+ const g=ctx.createLinearGradient(0,0,1080,1350);g.addColorStop(0,"#142c40");g.addColorStop(1,"#0b1220");
+ ctx.fillStyle=g;ctx.fillRect(0,0,1080,1350);
+ // Snow-like decorative dots
+ for(let i=0;i<95;i++){const x=(i*173)%1080,y=(i*293)%1350;ctx.fillStyle="rgba(255,255,255,.28)";ctx.beginPath();ctx.arc(x,y,((i%3)+1)*1.3,0,Math.PI*2);ctx.fill();}
+ ctx.strokeStyle="rgba(131,225,189,.65)";ctx.lineWidth=3;ctx.strokeRect(54,54,972,1242);
+ ctx.textAlign="left";ctx.fillStyle="#83e1bd";ctx.font="bold 27px Arial";ctx.fillText("ЗИМНЯЯ ИНТЕРАКТИВНАЯ ИСТОРИЯ",92,150);
+ ctx.fillStyle="#f4f7fb";ctx.font="bold 76px Arial";ctx.fillText("Операция:",92,310);ctx.fillText("дожить до",92,400);ctx.fillText("Нового года",92,490);
+ ctx.fillStyle="#ffd27a";ctx.font="bold 58px Arial";ctx.fillText(state.endingTitle,92,650);
+ ctx.fillStyle="#d4e0eb";ctx.font="32px Arial";
+ wrapCanvas(ctx,state.endingText,92,730,870,48);
+ const labels=[["РЕПУТАЦИЯ",state.rep],["НЕРВНЫЕ КЛЕТКИ",state.nerve],["ЗАПАС ВРЕМЕНИ",state.time]];
+ labels.forEach((v,i)=>{const x=92+i*300;ctx.fillStyle="rgba(255,255,255,.07)";ctx.fillRect(x,1030,260,150);ctx.fillStyle="#a9b7ca";ctx.font="bold 20px Arial";ctx.fillText(v[0],x+18,1070);ctx.fillStyle="#f4f7fb";ctx.font="bold 54px Arial";ctx.fillText(v[1]+"/100",x+18,1140);});
+ ctx.fillStyle="#a9b7ca";ctx.font="24px Arial";ctx.fillText("А ты справишься?",92,1240);
+ const a=document.createElement("a");a.download="my-new-year-result.png";a.href=canvas.toDataURL("image/png");a.click();
+}
+function wrapCanvas(ctx,text,x,y,maxWidth,lineHeight){
+ const words=text.split(" ");let line="";
+ for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,y);line=word;y+=lineHeight;}else line=test;}
+ if(line)ctx.fillText(line,x,y);
+}
+let soundEnabled=false,audioContext=null;
+function beep(freq=660,duration=.09){
+ if(!soundEnabled)return;
+ try{audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
+ const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+ osc.frequency.value=freq;osc.type="sine";gain.gain.setValueAtTime(.045,audioContext.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+ osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+duration);
+ }catch(e){}
+}
+function toggleSound(){
+ soundEnabled=!soundEnabled;$("soundBtn").textContent=soundEnabled?"♫ Звук: вкл.":"♫ Звук: выкл.";
+ $("soundBtn").setAttribute("aria-pressed",String(soundEnabled));if(soundEnabled)beep(740,.12);
+}
+function fallbackCopy(text){
+ const area=document.createElement("textarea");area.value=text;document.body.append(area);area.select();
+ try{document.execCommand("copy");$("shareHint").textContent="Результат скопирован. Можно отправлять коллегам!";}
+ catch(e){$("shareHint").textContent=text;}area.remove();
+}
+$("startBtn").addEventListener("click",start);
+$("nextBtn").addEventListener("click",next);
+$("restartBtn").addEventListener("click",start);
+$("shareBtn").addEventListener("click",share);
+$("downloadBtn").addEventListener("click",downloadCard);
+$("soundBtn").addEventListener("click",toggleSound);\n$("soundBtn").addEventListener("click",()=>{soundOn=!soundOn;$("soundBtn").setAttribute("aria-pressed",String(soundOn));$("soundBtn").querySelector("span").textContent=soundOn?"Звук включён":"Звук выключен";tone(660,.1)});\nmakeSnow();
+</script>
+</body>
+</html>
